@@ -26,3 +26,16 @@ Recommendation:
 Credentials and hostname of the ABAP system are retrieved from the service key configured in .pipeline/config.yml
 
 The ATC results are displayed using the [Warnings Next Generation Plugin](https://www.jenkins.io/doc/pipeline/steps/warnings-ng/#warnings-next-generation-plugin). If you don't want to use this plugin - or if it's not available on your Jenkins server - leave out the extension for the ATC stage (.pipeline/extensions/ATC.groovy).
+
+## Local smoke run
+If you want to run something locally without SAP BTP credentials, you can run a minimal "smoke" pipeline:
+
+1. Start Jenkins locally (Homebrew):
+   - `brew services start jenkins-lts`
+   - Open `http://localhost:8080`
+   - Use the initial admin password from `~/.jenkins/secrets/initialAdminPassword`
+2. Create a Pipeline job pointing to this repo.
+3. Add an environment variable `LOCAL_RUN=true` in the job configuration.
+4. Run the job. It will print the local files and exit.
+
+When you're ready to run the real ABAP pipeline, remove `LOCAL_RUN` and configure the shared library `piper-lib-os` plus the SAP BTP credentials described in the prerequisites above.
